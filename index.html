@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Valentine Surprise</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #ff9ecf, #ff4d88);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+        }
+
+        .teddy-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .teddy {
+            font-size: 120px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .teddy:hover {
+            transform: scale(1.1);
+        }
+
+        .click-text {
+            font-size: 22px;
+            color: white;
+            margin-top: 10px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        /* Gifts positioned like hands */
+        .gift {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .flower {
+            left: -20px;
+            top: 60px;
+        }
+
+        .chocolate {
+            right: -20px;
+            top: 60px;
+        }
+
+        .show {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .message {
+            font-size: 36px;
+            color: white;
+            margin-top: 20px;
+            display: none;
+            animation: pop 1s ease forwards;
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 20px;
+            animation: float 4s linear infinite;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-600px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="teddy-wrapper">
+            <div class="teddy" onclick="startSurprise()">🧸</div>
+            <div class="gift flower" id="flower">🌹</div>
+            <div class="gift chocolate" id="chocolate">🍫</div>
+        </div>
+
+        <div class="click-text" id="clickText">Click Teddy</div>
+
+        <div class="message" id="message">
+            💖 Happy Valentine's Day Shruti 💖
+        </div>
+
+    </div>
+
+    <script>
+        function startSurprise() {
+            document.getElementById("clickText").style.display = "none";
+
+            let flower = document.getElementById("flower");
+            let chocolate = document.getElementById("chocolate");
+            let message = document.getElementById("message");
+
+            flower.classList.add("show");
+            chocolate.classList.add("show");
+
+            setTimeout(() => {
+                message.style.display = "block";
+                createHearts();
+            }, 1500);
+        }
+
+        function createHearts() {
+            for (let i = 0; i < 20; i++) {
+                let heart = document.createElement("div");
+                heart.className = "heart";
+                heart.innerHTML = "❤️";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.bottom = "0px";
+                heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+                document.body.appendChild(heart);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
